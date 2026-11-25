@@ -21,16 +21,16 @@ glance:
   - label: The problem
     value: "Rinks run on a patchwork of tools: one system for bookings, another for leagues, paper at the front desk, and spreadsheets for the rest. Staff enter the same information two or three times."
   - label: What I've done
-    value: "Interviewed three rink staff and audited 11 operator systems. Then I sketched 40 ideas in Crazy 8s, drew 47 lo-fi screens and 20 more for settings and the office, checked them against my must-have user stories, and set who can do what for three staff roles."
+    value: "Interviewed staff at five rinks and audited 10 operator systems, plus SportsEngine HQ from a recorded demo. Sketched 40 ideas in Crazy 8s, drew 155 lo-fi screens, checked them against my must-have user stories, and set who can do what for each staff role."
   - label: Methods
     value: "Operator interviews · Competitor audit · Journey map · Service blueprint · Sketching · Wireframes"
   - label: Where it stands
-    value: "Lo-fi wireframes and a clickable prototype are done. Nobody outside me has tested them yet. Next: a second round of interviews, then usability tests."
+    value: "Lo-fi wireframes and a clickable prototype are done. Nobody outside me has tested them yet. Next: usability tests with rink staff, and my first tournament organizer interview."
 stats:
-  - { value: "3 of 3", label: "rinks re-key game results by hand at night" }
-  - { value: "3 of 3", label: "check people in on paper" }
-  - { value: "25 of 47", label: "must-have user stories fully drawn so far" }
-  - { value: "116", label: "staff actions, each set for three roles" }
+  - { value: "4 of 5", label: "rinks re-key game results after the game" }
+  - { value: "5 of 5", label: "check people in by name at the front desk" }
+  - { value: "155", label: "lo-fi screens, none tested with users yet" }
+  - { value: "3 of 4", label: "rinks asked need a parent organization to approve a switch" }
 next:
   title: STiX Crafthouse
   url: /design/stix-crafthouse/
@@ -46,9 +46,9 @@ toc:
   - { id: b2b-blueprint, label: Service blueprint }
   - { id: b2b-settings, label: Settings and the office }
   - { id: b2b-roles, label: Who can do what }
-  - { id: b2b-decisions, label: Four decisions }
+  - { id: b2b-decisions, label: Decisions since round two }
   - { id: b2b-measure, label: Measuring success }
-  - { id: b2b-interviews, label: The next interviews }
+  - { id: b2b-interviews, label: "What I still don't know" }
   - { id: b2b-now, label: Where I am now }
 ---
 {% from "blueprint.njk" import blueprint %}
@@ -56,7 +56,7 @@ toc:
 
 <section aria-labelledby="b2b-problem">
   <h2 id="b2b-problem">The problem</h2>
-  <p>The skater app only works if the schedule is right. Today, rink staff keep the same schedule in two places by hand, re-key game results at the end of the night, and check people in on paper.</p>
+  <p>The skater app only works if the schedule is right. Today, rink staff run two or more booking systems, re-key game results after the game, and check people in by name at the front desk.</p>
 
   <div class="callout">
     <p class="callout__title">Problem statement</p>
@@ -65,17 +65,17 @@ toc:
 
   <h3>What I've heard so far</h3>
   <ol>
-    <li><strong>The schedule gets typed into every system separately</strong> (2 of 3 rinks).</li>
-    <li><strong>Game results are re-keyed at the end of the night</strong> (3 of 3).</li>
-    <li><strong>Check-in is on paper at the front desk</strong> (3 of 3). Waivers are digital at all three now: the one rink that used paper waivers has since moved them online, along with membership sign-up.</li>
-    <li><strong>Rinks can't see how full their sessions run</strong> (3 of 3).</li>
-    <li><strong>Every rink has its own rules</strong> for waivers, memberships, goalies, and cancellations, so rules have to be settings, not hard-coded (3 of 3).</li>
+    <li><strong>Rinks run two or more booking systems</strong> (3 of 5), and want one (3 of 5). At 2 of 5, the same schedule is typed into more than one place by hand.</li>
+    <li><strong>Game results are re-keyed after the game</strong> (4 of 5). The fifth rink posts them through its booking system.</li>
+    <li><strong>Check-in happens by name at the front desk</strong> (5 of 5), and so do walk-ups (5 of 5).</li>
+    <li><strong>Rinks can't see how full their sessions run</strong> (3 of 5). The other two count wristbands by hand or read their booking system's stats.</li>
+    <li><strong>Every rink has its own rules,</strong> so rules have to be settings, not hard-coded. Even how long a waiver lasts differs: once at three rinks, every visit at two (5 of 5 differ).</li>
   </ol>
 </section>
 
 <section aria-labelledby="b2b-research">
   <h2 id="b2b-research">Research so far</h2>
-  <p>I interviewed three rink staff in person: a front desk employee, a front desk manager, and a rink manager at a university rink. I also audited 11 operator systems from their public pages and reviews.</p>
+  <p>I started by interviewing three rink staff in person: a front desk employee, a front desk manager, and a rink manager at a university rink. I also audited 10 operator systems from their public pages and reviews.</p>
 
   <ul class="quote-list" role="list">
     <li><blockquote><p>"I only need to enter it once, and it updates everywhere it needs to."</p><cite>Operator 1, front desk</cite></blockquote></li>
@@ -84,14 +84,26 @@ toc:
 
   {% figure "img/rinkside/b2b-journey-map.png",
     "As-is journey map of a rink's week in eight stages: plan the month, publish, change or cancel, answer questions, check in at the desk, record the game at the bench, re-key results at night, and look back. Rows show what staff do, the tools they use, pain points with how many of the three operators described each, and opportunities for Rinkside. Four pain points were described by all three operators: removing a cancelled session, paper check-in, typing results a second time, and no view of how full sessions run.",
-    "<strong>A rink's week, as it works today.</strong> Built from the three operator interviews.",
+    "<strong>A rink's week, as it works today.</strong> Built from the first three interviews, before round two.",
     "", true %}
 
   <h3>What surprised me</h3>
   <ul>
     <li><strong>Staff describe chores, not features.</strong> Re-keying results at night is the one thing all three do.</li>
-    <li><strong>Nobody reported a schedule-accuracy problem.</strong> None of them tell customers to call and confirm. On the skater side, that was a big complaint, so the pitch to rinks has to be about saving staff time, not fixing accuracy.</li>
+    <li><strong>Accuracy matters less to rinks than to skaters.</strong> None of the first three told customers to call and confirm. On the skater side, that was a big complaint, so the pitch to rinks is mostly about saving staff time. Round two added a caveat: Rink 4 does tell people to call, because its online booking shows no spots left.</li>
   </ul>
+
+  <h3>Round two: two more rinks</h3>
+  <p>In November I interviewed two more: the manager of a park-district rink with two facilities and five sheets of ice, and the operator of a rink with two full sheets and a half sheet. They run whole facilities, where the first three were mostly front-line staff. Rink 4 also answered my add-on questions. Rink 5 answered the original questions only and declined a follow-up, so anything from the add-ons is Rink 4 alone.</p>
+  <ul>
+    <li><strong>Switching isn't the rink's call alone.</strong> A parent organization has to approve a new system at 3 of the 4 rinks I asked. Rink 4 only switches between seasons, won't run a fourth system, and can't export from the one it has.</li>
+    <li><strong>That makes a bigger rink a harder sell.</strong> Rink 4 runs three systems: single sessions, leagues, and the pro shop. Replacing two of them leaves the third running, so winning it means replacing all three. That's my read, not something the rink said.</li>
+    <li><strong>AI needs care.</strong> Rink 4 is wary of AI handling member data. Reading a rink's schedule with AI is a core part of my design, so it needs a clear answer about what the AI sees.</li>
+    <li><strong>Some rinks are happy where they are.</strong> Rink 5 likes its tools, even with empty weekday sessions.</li>
+  </ul>
+
+  <h3>A closer look at SportsEngine HQ</h3>
+  <p>I also audited SportsEngine HQ, a system two of the five rinks use for results. I worked from screenshots of a recorded demo, a marketing transcript, and a paper score sheet, all with demo data, so this is how it's sold, not how a rink uses it. I listed its 35 menu items and compared them with my design in a 16-row table. That turned up four places where my prototype had no way to get somewhere, which led to five screens: a manager's Today screen, a skater directory, an events list, an edit mode for events, and a shorter sidebar with seven items.</p>
 </section>
 
 <section aria-labelledby="b2b-ideas">
@@ -99,7 +111,7 @@ toc:
   <p>I picked five jobs from the interviews, my feature list, and 85 user stories, then did Crazy 8s for each one: eight different layouts for the same job. I did them digitally instead of on paper. Claude drew the eight panels for each round in Figma from my feature list, and I went through them and picked what moved forward.</p>
   <p>Before this, I'd scored 14 concepts. Two didn't make it to sketching:</p>
   <ul>
-    <li><strong>Pushing empty spots to skaters in the skater app.</strong> Only one rink said it had sessions that run underfilled, the demand is my guess, and it needs two other systems built first.</li>
+    <li><strong>Pushing empty spots to skaters in the skater app.</strong> Only one rink said it had sessions that run underfilled, the demand is my guess, and it needs two other systems built first. Since then, 3 of 5 rinks have said they have underfilled sessions, so this one may come back.</li>
     <li><strong>A lobby TV display.</strong> Only one rink has a TV, a competitor already sells one, and it doesn't earn anything. I've since drawn a settings screen for it as a paid add-on, but it never went through Crazy 8s.</li>
   </ul>
 
@@ -131,12 +143,12 @@ toc:
 
 <section aria-labelledby="b2b-wireframes">
   <h2 id="b2b-wireframes">Lo-fi wireframes: 47 screens for four kinds of staff</h2>
-  <p>The picks became 47 lo-fi screens in Figma, grouped by who uses them: the front desk, the rink manager, the scorekeeper at the bench, and a tournament organizer. They're gray boxes on purpose. Color comes later, from the skater app's design system. On November 8, I linked them into a clickable lo-fi prototype.</p>
+  <p>The picks became 47 lo-fi screens in Figma, grouped by who uses them: the front desk, the rink manager, the scorekeeper at the bench, and a tournament organizer. They're gray boxes on purpose. Color comes later, from the skater app's design system. On November 8, I linked them into a clickable lo-fi prototype. The file has grown since: it's now 155 screens, including phone and tablet versions and a dashboard for tournament organizers.</p>
 
   <h3>Decisions with research behind them</h3>
 
   <h4>Check-in: the desk marks you here</h4>
-  <p>All three rinks check people in on paper, and all three handle walk-ups at the desk. So the main action is a staff member tapping <strong>Mark here</strong> next to a name, with waiver and payment status on the same row. A QR code on the side lets walk-ins sign up and pay on their own phone.</p>
+  <p>All five rinks check people in by name at the front desk, and all five handle walk-ups there. So the main action is a staff member tapping <strong>Mark here</strong> next to a name, with waiver and payment status on the same row. A QR code on the side lets walk-ins sign up and pay on their own phone.</p>
   <p>Not asked yet: how long check-in can take at a busy start, like 51 people booked and one person at the desk. That's a question for the next round of interviews.</p>
   {% figure "img/rinkside/b2b/wf-a2-roster.png",
     "Lo-fi session roster for Stick and Puck, 7 to 8 PM: 42 checked in, 51 booked, 60 capacity, filters for All, Needs attention and Goalies, and a row per skater with role, checked-in status, a Mark here button, waiver and paid status, and Send link or Take payment where something's missing. A side panel shows a walk-in QR code with 9 spots left.",
@@ -148,7 +160,7 @@ toc:
     "light" %}
 
   <h4>Enter the schedule once</h4>
-  <p>At two of the three rinks, the schedule is typed into more than one system by hand. So the manager builds it once in a calendar, or brings it in from a link or a screenshot, and checks what was found before anything goes public. Bringing it in from a link or a screenshot is my call. One caveat: no rink said the copies disagree, so the pitch is saving staff time, not fixing mistakes.</p>
+  <p>3 of 5 rinks run two or more booking systems, and at 2 of 5 the same schedule is typed into more than one place by hand. So the manager builds it once in a calendar, or brings it in from a link or a screenshot, and checks what was found before anything goes public. Bringing it in from a link or a screenshot is my call. One caveat: no rink said the copies disagree, so the pitch is saving staff time, not fixing mistakes.</p>
   {% figure "img/rinkside/b2b/wf-b1-calendar.png",
     "Lo-fi week calendar for a rink: calendars for Sheet A, Sheet B, Leagues, Maintenance and Private events can be turned on or off, and sessions sit on a Monday-to-Sunday grid.",
     "<strong>The week.</strong> One calendar per sheet of ice, plus leagues, maintenance, and private events, each one on or off.",
@@ -159,7 +171,7 @@ toc:
     "light" %}
 
   <h4>Score the game at the bench, once</h4>
-  <p>All three rinks type game results in a second time at the end of the night, and two keep paper score sheets. So the scorekeeper scores on a phone at the bench, in one flow: tonight's games, big Goal and Penalty buttons, then tap the player. Submitting the game updates the standings. Not asked yet: what device sits at the bench, and whether there's wifi.</p>
+  <p>4 of 5 rinks type game results in a second time after the game, and 3 of 5 keep paper score sheets. So the scorekeeper scores on a phone at the bench, in one flow: tonight's games, big Goal and Penalty buttons, then tap the player. Submitting the game updates the standings. Still open: Rink 4's bench has a dedicated scoring machine, and I don't know yet what the others use or whether there's wifi.</p>
   <ul class="compare" role="list">
     <li>{% figure "img/rinkside/b2b/wf-c1-tonight.png", "Lo-fi phone screen, Tonight's games: four games with their times and sheets, one live and three not started.", "<strong>Tonight's games.</strong>", "phone" %}</li>
     <li>{% figure "img/rinkside/b2b/wf-c2-score.png", "Lo-fi phone screen scoring Wolves vs Jets: each team's score with a Goal and a Penalty button, the last three events with Edit, and a Submit game button. A note says standings update on submit and edits are open for 24 hours.", "<strong>Score the game.</strong>", "phone" %}</li>
@@ -167,7 +179,7 @@ toc:
   </ul>
 
   <h4>See how full each session runs</h4>
-  <p>None of the three rinks can see how full their sessions run. So the earnings screen lists every session with how many came and the share of capacity used, lowest first, and flags the ones under 40%.</p>
+  <p>3 of 5 rinks can't see how full their sessions run. So the earnings screen lists every session with how many came and the share of capacity used, lowest first, and flags the ones under 40%.</p>
   {% figure "img/rinkside/b2b/wf-d1-earnings.png",
     "Lo-fi Earnings screen for a week: earned, refunded, net and next payout, a bar chart of earnings per day, an average fill of 56% with 3 sessions under 40% full, and a table of sessions sorted lowest fill first.",
     "<strong>Earnings and fill.</strong> The sessions that lose money are at the top.",
@@ -192,10 +204,10 @@ toc:
 
 <section aria-labelledby="b2b-coverage">
   <h2 id="b2b-coverage">Checking my own work: did the screens cover the stories?</h2>
-  <p>After the Crazy 8s picks became screens, I went back and mapped every pick to the user stories it serves and the screens built from it. Then I scored all 47 must-have stories, out of 85 in total.</p>
+  <p>After the Crazy 8s picks became screens, I went back and mapped every pick to the user stories it serves and the screens built from it. Then, on November 13, I scored all 47 must-have stories, out of 92 at the time.</p>
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="coverage-cap">
     <table>
-      <caption id="coverage-cap">Where the 47 must-have user stories stand</caption>
+      <caption id="coverage-cap">The 47 must-have user stories on November 13</caption>
       <thead>
         <tr><th scope="col">Status</th><th scope="col">Stories</th></tr>
       </thead>
@@ -209,13 +221,51 @@ toc:
     </table>
   </div>
   <p>15 of the 47 came straight from a Crazy 8s pick. 12 more got drawn later, from competitor audits and my own decisions.</p>
-  <p><strong>The biggest gap is in my own work.</strong> The waitlist is a must-have rule, and every refund and tournament flow depends on it. Not one screen shows it.</p>
+  <p><strong>The biggest gap was in my own work.</strong> The waitlist is a must-have rule, and every refund and tournament flow depends on it. Not one screen showed it.</p>
   <p>Doing this gave me a chain I can trace from research to story to screen, and it showed me the holes before anyone tests it.</p>
+
+  <h3>Filling the holes</h3>
+  <p>The check flagged the waitlist and a rink claiming its own listing. The service blueprint, below, confirmed those and added a third: cancelling one session in one step. I've drawn all three since. None are tested.</p>
+  <ul>
+    <li><strong>Waitlist.</strong> When a spot opens, it's offered to the next person automatically. They have 10 minutes to pay and aren't charged until they accept, and goalies get their own waitlist. I chose that over having the desk decide, and a rink can switch it off in settings. This is my call: Rink 4 has no waitlist for single sessions, which shows the gap but not what rinks would want.</li>
+    <li><strong>Cancel one session.</strong> One action notifies everyone, refunds them, closes the waitlist, and removes the session everywhere, instead of four separate jobs. This one has research behind it: the first three rinks remove cancelled sessions by hand, and Rink 4 phones each customer.</li>
+    <li><strong>Claim a listing.</strong> A rink can prove it's theirs with a code emailed to an address at its own website, or ask Rinkside to check by hand, and a person at Rinkside approves every claim. That's my call: I never asked a rink how it would prove ownership.</li>
+  </ul>
+  <ul class="compare compare--stack" role="list">
+    <li>{% figure "img/rinkside/b2b/wf-s6-waitlist.png", "Lo-fi skater phone screen for a full Stick and Puck session: 60 of 60 skater spots taken and 4 people on the waitlist. A box explains how the waitlist works: no charge now, if a spot opens you have 10 minutes to pay, if you miss it it goes to the next person, you can leave any time, and goalies can sign up free. A button at the bottom says Join the waitlist, you would be number 5.", "<strong>Joining the waitlist,</strong> on the skater's phone.", "phone" %}</li>
+  </ul>
+  {% figure "img/rinkside/b2b/wf-a18-cancel-session.png",
+    "Lo-fi Cancel this session dialog over the week calendar, for a Stick and Puck session. It lists what happens: booked skaters are refunded in full, the open waitlist offer is cancelled and the rest of the waitlist is told, people who already paid from the waitlist are refunded, the session is removed from every calendar, and everyone gets an email and a push message. Below are reason buttons (maintenance, weather, staff, other), an optional note, and buttons to keep the session or cancel and refund everyone.",
+    "<strong>Cancel one session.</strong> Everything that happens, shown before the manager confirms.",
+    "light" %}
+  {% figure "img/rinkside/b2b/wf-a15-claim.png",
+    "Lo-fi screen titled After you claim: four things you can see. Four cards: waiting for review, approved, already claimed by someone else, and not approved, each with a short explanation and one button.",
+    "<strong>Claiming a listing.</strong> The four ways a claim can end.",
+    "light" %}
+
+  <h3>Where it stands now</h3>
+  <p>The story list has grown to 138, with 59 must-haves: 36 for running a rink and 23 for tournaments. 8 of the new stories came from Rink 4's answers, like punch cards, resident pricing, and a daily revenue report.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="coverage-now-cap">
+    <table>
+      <caption id="coverage-now-cap">The 59 must-have user stories now</caption>
+      <thead>
+        <tr><th scope="col">Status</th><th scope="col">Stories</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Drawn</th><td>45</td></tr>
+        <tr><th scope="row">Partly drawn</th><td>5</td></tr>
+        <tr><th scope="row">Not drawn</th><td>0</td></tr>
+        <tr><th scope="row">In the skater app, or a behavior with no screen</th><td>9</td></tr>
+        <tr><th scope="row">Total</th><td>59</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>One caveat: I checked the first 47 against the screens by hand. For the 12 newer ones, I've only counted the screens their stories point to, so those may not all hold up.</p>
 </section>
 
 <section aria-labelledby="b2b-blueprint">
   <h2 id="b2b-blueprint">Service blueprint: the whole rink, front to back</h2>
-  <p>The journey map shows a rink's week from the staff's side. A service blueprint lines up everyone involved at each stage: the customer, the front desk and scorekeeper, the manager, and the systems behind them. I made two versions, one for how the three rinks work today and one for how Rinkside is designed to work.</p>
+  <p>The journey map shows a rink's week from the staff's side. A service blueprint lines up everyone involved at each stage: the customer, the front desk and scorekeeper, the manager, and the systems behind them. I made two versions on November 19, one for how the first three rinks work today and one for how Rinkside is designed to work. It doesn't include round two yet.</p>
   <p>How to read it: the customer sits above the line of interaction, the front desk and scorekeeper above the line of visibility, and the manager above the line of internal interaction. The systems are below it. Every claim says where it came from: an interview count ("2 of 3 rinks"), the competitor audit, or "my decision" or "my assumption."</p>
 
   <h3>Today</h3>
@@ -234,8 +284,9 @@ toc:
   {{ blueprint(blueprints.b2bTobe, "Read the to-be blueprint as text", 4, "Where the design can fail, or has holes") }}
 
   <h3>What it found</h3>
-  <p>It didn't change any decision, because I made it after them. What it did was check the design from another direction. It found the same three holes as the story check: no waitlist screen, no way to cancel one session in one action, and no screen for a rink to claim its listing.</p>
-  <p>It also showed where the next interviews are thin. None of the 23 new questions covers the bench, where all three rinks re-key results, or looking back at the numbers, where none of them can see how full sessions run. My earlier questions cover the bench. Nothing asks yet whether a manager would act on fill rate.</p>
+  <p>It didn't change any decision, because I made it after them. What it did was check the design from another direction. It confirmed the two holes the story check had found, no waitlist and no way for a rink to claim its listing, and added a third: no way to cancel one session in one action. I've drawn all three since (see Filling the holes, above).</p>
+  <p>It also showed where my interview questions were thin: nothing asked whether a manager would act on fill rate.</p>
+  <p><strong>What's out of date:</strong> its counts are out of three rinks, and two lines no longer hold. Rink 4 does tell customers to call and confirm, and Rink 4 answered some of what the blueprint marks "not asked." I'll update it with round two.</p>
 </section>
 
 <section aria-labelledby="b2b-settings">
@@ -252,6 +303,7 @@ toc:
 
   <h3>Party rooms</h3>
   <p>A party room is its own calendar, and it doesn't include admission. The organizer gets a private link to send to parents, and each parent signs their own child up. The organizer's card is saved at booking, and spots nobody claims are charged at the end of the event.</p>
+  <p>That turned out to be only one way rinks sell parties. Rink 4 sells rooms at a flat price in several sizes, and some rinks have no rooms at all. So party set-up is now a setting: rooms with sizes and prices, spots on a session, both, or neither.</p>
   {% figure "img/rinkside/b2b/wf-b9-party-rooms.png",
     "Lo-fi Party rooms calendar for one day, with Room A and Room B side by side and three bookings. A selected birthday party shows how many spots are reserved, signed up and unclaimed, a private guest link to copy, and a card-on-file note explaining that unclaimed spots are charged to the organizer at the session's regular price at the end of the event.",
     "<strong>Party rooms.</strong> Reserved, signed up, and unclaimed, with the guest link beside them. The prices on the screen are examples.",
@@ -260,8 +312,9 @@ toc:
 
 <section aria-labelledby="b2b-roles">
   <h2 id="b2b-roles">Who can do what</h2>
-  <p>There are three roles: manager, front desk, and scorekeeper. That split is my call more than the research's. The interviews showed a front desk and a manager, and only one rink mentioned a scorekeeper. Everyone gets their own login and PIN, so every check-in and every score change records who did it. A scorekeeper only needs the game in front of them, and a manager can do everything.</p>
+  <p>There are three staff roles: manager, front desk, and scorekeeper. That split is my call more than the research's. The interviews showed a front desk and a manager, and only one rink mentioned a scorekeeper. Everyone gets their own login and PIN, so every check-in and every score change records who did it. A scorekeeper only needs the game in front of them, and a manager can do everything.</p>
   <p>I started with 84 things staff do and set who can do each one. I decided every front desk action myself, and reviewed and accepted Claude's suggestions for the rest. The settings and office screens added more, and the list is now 116 actions.</p>
+  <p>Since then I've added a fourth role, for tournament organizers, with their own dashboard (more on that below). Claude suggested 34 more actions for it and the newest screens. I haven't reviewed them yet, so this section still shows the 116 I've signed off on.</p>
   <p>116 rows is too many to read on a settings screen. So I grouped them by job into 25 rows, like "Take payments at the desk (cash or card)" or "Edit past games (after 24 hours)," each with a check or a dash for each role. The full list still sits behind it.</p>
   {% figure "img/rinkside/b2b/wf-d3-roles.png",
     "Lo-fi Staff and roles settings: a staff list with each person's role, PIN status and a Reset PIN button, then a table titled What each role can do, with 25 rows and a column each for manager, front desk and scorekeeper. Managers have every row. The front desk has the desk, payments, party rooms, the shop, scoring and assigning scorekeepers. The scorekeeper has only scoring games and their own PIN and settings.",
@@ -270,7 +323,18 @@ toc:
 </section>
 
 <section aria-labelledby="b2b-decisions">
-  <h2 id="b2b-decisions">Four decisions about paying</h2>
+  <h2 id="b2b-decisions">Decisions since round two</h2>
+  <p>Most of these are my own calls, and none have been tested. I've marked the ones with research behind them.</p>
+  <ul>
+    <li><strong>Tournament organizers get their own role and dashboard</strong> instead of being treated as rink managers. An organizer runs an event, and a manager runs a building. My call: I still haven't interviewed an organizer.</li>
+    <li><strong>One sign-in for rink staff and organizers,</strong> then a choice of dashboard. This reverses the organizer-only sign-in I'd drawn first, because one person can be both. My call.</li>
+    <li><strong>Events can happen anywhere,</strong> not only at a rink, because outdoor events have no rink. My call, from playing in them.</li>
+    <li><strong>Two ways to book ice for an event:</strong> an organizer finds a rink and asks, and the manager approves, or a rink offers ice and the organizer gets an invite. Rink 4 takes private ice requests by email and phone today (1 of 5).</li>
+    <li><strong>Each rink chooses how it prices ice</strong> (by the hour, peak and off-peak, flat per event, or a quote each time) instead of one model from Rinkside. Rink 4 prices by time of day (1 of 5).</li>
+    <li><strong>A rink can start its own sign-up event</strong> from the calendar's Add session window. My call.</li>
+  </ul>
+
+  <h3>Four decisions about paying</h3>
   <ul>
     <li><strong>No booking fee when someone pays by card at the desk.</strong> A skater who's already standing at the rink hasn't gotten anything from booking online, so they shouldn't pay for it.</li>
     <li><strong>The customer pays the booking fee by default, and a rink can switch to paying it.</strong> That way the rink keeps more of what each booking brings in.</li>
@@ -282,7 +346,8 @@ toc:
 
 <section aria-labelledby="b2b-measure">
   <h2 id="b2b-measure">How I'll know if it works</h2>
-  <p>This is a plan, not results. Before launch, I'll collect a starting point from the first rinks:</p>
+  <p>This is a plan, not results. Before launch, I'll collect a starting point from the first rinks. The interviews have already given me rough starting points for 8 of my 15 success measures.</p>
+  <p>The four I care most about:</p>
   <ul>
     <li>the share of bookings made online</li>
     <li>how full sessions run</li>
@@ -293,19 +358,26 @@ toc:
 </section>
 
 <section aria-labelledby="b2b-interviews">
-  <h2 id="b2b-interviews">The next interviews</h2>
-  <p>Two more rinks are next, and I still haven't talked to a tournament organizer. For those, I wrote 23 new questions and rebuilt the interview form. There are no findings from them yet.</p>
+  <h2 id="b2b-interviews">What I still don't know</h2>
+  <p>Five rinks is still a thin base, and some kinds of customer are missing entirely:</p>
+  <ul>
+    <li><strong>Tournament organizers:</strong> none interviewed, even though they now have their own role and dashboard.</li>
+    <li><strong>Single-sheet rinks:</strong> none. All five have two or more sheets.</li>
+    <li><strong>Youth associations:</strong> none.</li>
+  </ul>
+  <p>The add-on questions reached one rink, not two, so anything from them is a single answer.</p>
 </section>
 
 <section aria-labelledby="b2b-now">
   <h2 id="b2b-now">Where I am now</h2>
-  <p><strong>Done:</strong> the problem definition, an as-is journey map of a rink's week, 85 user stories ranked by priority, 15 success criteria, 14 concepts scored, 40 Crazy 8s sketches, 47 lo-fi screens linked into a clickable prototype, 20 settings and office screens, a check of the screens against the 47 must-have stories, a service blueprint (as-is and to-be), who can do what across 116 actions, a plan for measuring success, and the questions for the next interviews.</p>
-  <p><strong>Not done yet:</strong> nobody outside me has seen or tested the wireframes. The second round of interviews hasn't happened either, so everything so far rests on three interviews, all at two-sheet rinks.</p>
+  <p><strong>Done:</strong> interviews at five rinks, the problem definition, an as-is journey map of a rink's week, 138 user stories ranked by priority, 15 success criteria, 14 concepts scored, 40 Crazy 8s sketches, 155 lo-fi screens in a clickable prototype, a check of the screens against the must-have stories, a service blueprint (as-is and to-be), who can do what for each role, and a plan for measuring success.</p>
+  <p><strong>Not done yet:</strong> nobody outside me has seen or tested the wireframes. In the prototype, 13 screens have no way in yet, and many buttons, like Approve and Save, don't do anything.</p>
   <p><strong>Next:</strong></p>
   <ul>
-    <li>Draw the waitlist, then the other must-have stories that aren't drawn yet.</li>
-    <li>Click through the prototype and fix what I find, then link the remaining flows.</li>
-    <li>A second round of interviews, including a single-sheet rink and tournament organizers.</li>
+    <li>Link the 13 unreachable screens and make the main buttons work.</li>
+    <li>Review the 34 suggested role actions for organizers and the newest screens.</li>
+    <li>Update the journey map and service blueprint with Rinks 4 and 5.</li>
+    <li>Interview a tournament organizer, a single-sheet rink, and a youth association.</li>
     <li>Usability tests with rink staff.</li>
     <li>Hi-fi screens in the skater app's design system.</li>
   </ul>
