@@ -36,6 +36,62 @@
   }
   osReduce.addEventListener("change", function () { syncToggle(); document.dispatchEvent(new CustomEvent("motionchange")); });
 
+  /* ---- Phone tilt (gyroscope) for the 3D phones -------------------------- */
+  // Touch screens only. Android allows it straight away; iPhone asks the visitor first,
+  // and only after they tap a button, so the 3D phone shows one there.
+  var canTilt = !finePointer.matches && "DeviceOrientationEvent" in window;
+  var tiltNeedsAsk = canTilt && typeof DeviceOrientationEvent.requestPermission === "function";
+  var tilt = { on: false, b0: null, g0: null, x: 0, y: 0, fns: [], queued: false };
+  function onTilt(fn) { tilt.fns.push(fn); }
+  function startTilt() {
+    if (tilt.on || !canTilt) return;
+    tilt.on = true;
+    addEventListener("deviceorientation", function (e) {
+      if (e.beta == null || e.gamma == null) return;
+      if (!tilt.live) {
+        // Sensor readings are arriving, so no need to ask: drop the "tilt" buttons.
+        tilt.live = true;
+        Array.prototype.forEach.call(document.querySelectorAll(".phone3d__tilt"), function (b) { b.remove(); });
+      }
+      var beta = e.beta, gamma = e.gamma;
+      var angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+      if (angle === 90) { var t1 = beta; beta = -gamma; gamma = t1; }
+      else if (angle === -90 || angle === 270) { var t2 = beta; beta = gamma; gamma = -t2; }
+      // The way the visitor is holding the phone becomes "straight on", and slowly follows them.
+      if (tilt.b0 === null) { tilt.b0 = beta; tilt.g0 = gamma; }
+      tilt.b0 += (beta - tilt.b0) * 0.003; tilt.g0 += (gamma - tilt.g0) * 0.003;
+      tilt.x = Math.max(-30, Math.min(30, gamma - tilt.g0));
+      tilt.y = Math.max(-30, Math.min(30, beta - tilt.b0));
+      if (tilt.queued) return;
+      tilt.queued = true;
+      requestAnimationFrame(function () {
+        tilt.queued = false;
+        if (!motionOK()) return;
+        tilt.fns.forEach(function (fn) { fn(tilt.x, tilt.y); });
+      });
+    });
+    document.documentElement.classList.add("has-tilt");
+  }
+  function askTilt() {
+    return DeviceOrientationEvent.requestPermission().then(function (state) {
+      if (state === "granted") {
+        startTilt();
+        try { sessionStorage.setItem("tilt", "granted"); } catch (e) {}
+        return true;
+      }
+      return false;
+    }).catch(function () { return false; });
+  }
+  // Listen straight away: phones that don't need to ask (most Android phones) just start.
+  if (canTilt && motionOK()) startTilt();
+  // iPhone: once the visitor has said yes on one page, turn it back on at their first tap on the next
+  // (Safari remembers the yes, so it doesn't ask again).
+  var tiltWasGranted = false;
+  try { tiltWasGranted = sessionStorage.getItem("tilt") === "granted"; } catch (e) {}
+  if (tiltNeedsAsk && tiltWasGranted) {
+    addEventListener("touchend", function () { if (motionOK()) askTilt(); }, { once: true, passive: true });
+  }
+
   /* ---- 1. The starfield photo, in layers --------------------------------- */
   // The sky and the trees are separate images cut from the same photo. The trees
   // move more than the sky when you scroll or move the mouse, so they read as closer.
@@ -105,22 +161,56 @@
   if (con) {
     requestAnimationFrame(function () { requestAnimationFrame(function () { con.classList.add("is-drawn"); }); });
     var tip = con.querySelector(".constellation__tip");
+    var tapped = false; // true while a tap (touch) opened the preview
+    function place(a) {
+      var r = a.getBoundingClientRect(), c = con.getBoundingClientRect();
+      tip.classList.add("is-on");
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.min(Math.max(r.left - c.left + r.width / 2 - w / 2, 0), c.width - w);
+      var top = r.top - c.top - h - 6;
+      if (top < 0) top = r.bottom - c.top + 6;
+      tip.style.left = left + "px"; tip.style.top = top + "px";
+    }
+    // Mouse and keyboard: a plain preview; the star itself is the link.
+    function show(a) {
+      if (tapped) return;
+      tip.textContent = a.dataset.tip;
+      place(a);
+    }
+    function hide() {
+      tapped = false;
+      tip.classList.remove("is-on", "is-tap");
+      tip.setAttribute("aria-hidden", "true");
+    }
+    // Touch: the first tap opens a preview, tapping the preview opens the page,
+    // tapping anywhere else closes it.
+    function showTap(a) {
+      tapped = true;
+      var label = a.querySelector(".star__label").textContent.replace(/^(\d{4}|Now)/, "");
+      tip.innerHTML = '<a class="constellation__go" href="' + a.getAttribute("href") + '">' + a.dataset.tip +
+        ' <span class="constellation__open">Open ' + label + ' <span aria-hidden="true">→</span></span></a>';
+      tip.removeAttribute("aria-hidden");
+      tip.classList.add("is-tap");
+      place(a);
+    }
     Array.prototype.forEach.call(con.querySelectorAll(".star"), function (a) {
-      function show() {
-        tip.textContent = a.dataset.tip;
-        var r = a.getBoundingClientRect(), c = con.getBoundingClientRect();
-        tip.classList.add("is-on");
-        var w = tip.offsetWidth, h = tip.offsetHeight;
-        var left = Math.min(Math.max(r.left - c.left + r.width / 2 - w / 2, 0), c.width - w);
-        var top = r.top - c.top - h - 6;
-        if (top < 0) top = r.bottom - c.top + 6;
-        tip.style.left = left + "px"; tip.style.top = top + "px";
-      }
-      function hide() { tip.classList.remove("is-on"); }
-      a.addEventListener("mouseenter", show); a.addEventListener("focus", show);
-      a.addEventListener("mouseleave", hide); a.addEventListener("blur", hide);
+      var touch = false;
+      a.addEventListener("pointerdown", function (e) { touch = e.pointerType === "touch" || e.pointerType === "pen"; });
+      a.addEventListener("click", function (e) {
+        if (!touch) return;
+        touch = false;
+        e.preventDefault();
+        showTap(a);
+      });
+      a.addEventListener("mouseenter", function () { show(a); });
+      a.addEventListener("focus", function () { show(a); });
+      a.addEventListener("mouseleave", function () { if (!tapped) hide(); });
+      a.addEventListener("blur", function () { if (!tapped) hide(); });
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") tip.classList.remove("is-on"); });
+    document.addEventListener("pointerdown", function (e) {
+      if (tapped && !tip.contains(e.target) && !e.target.closest(".star")) hide();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
   }
 
   /* ---- A soft light follows the mouse across the sky -------------------- */
@@ -143,6 +233,15 @@
     }, { passive: true });
     document.documentElement.addEventListener("mouseleave", function () { torch.classList.remove("is-on"); });
   }
+
+  /* ---- Home: the floating phone follows the visitor's phone -------------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".float-phone"), function (fp) {
+    onTilt(function (x, y) {
+      fp.classList.add("is-tilting");
+      fp.style.setProperty("--tilt-y", (-12 + x * 1.2).toFixed(1) + "deg");
+      fp.style.setProperty("--tilt-x", (5 - y * 0.6).toFixed(1) + "deg");
+    });
+  });
 
   /* ---- 2. Project cards tilt toward the mouse ---------------------------- */
   Array.prototype.forEach.call(document.querySelectorAll(".card"), function (card) {
@@ -275,7 +374,8 @@
       '<div class="phone3d__back"></div><div class="phone3d__face"><div class="phone3d__screen">' + screens + '</div></div>' +
       "</div></div></div>" +
       '<div class="phone3d__side">' +
-      '<p class="phone3d__hint">Drag the phone to turn it.</p>' +
+      '<p class="phone3d__hint">' + (canTilt ? "Tilt your phone, or drag, to turn it." : "Drag the phone to turn it.") + "</p>" +
+      (tiltNeedsAsk ? '<button type="button" class="phone3d__switch phone3d__tilt">Turn it by tilting your phone</button>' : "") +
       '<div class="phone3d__btns" role="group" aria-label="Choose a screen">' + buttons + "</div>" +
       '<p class="phone3d__caption" aria-live="polite">' + items[0].caption + "</p>" +
       '<button type="button" class="phone3d__switch">Show the screens side by side</button></div>';
@@ -330,6 +430,21 @@
     stage.addEventListener("pointercancel", end);
     stage.addEventListener("pointerleave", function () { if (!drag) { ry = -16; rx = 5; set(); } });
     set();
+
+    onTilt(function (x, y) {
+      if (drag) return;
+      phone.classList.add("is-tilting");
+      ry = -16 + x * 1.3; rx = 5 - y * 0.7; set();
+    });
+    var askBtn = wrap.querySelector(".phone3d__tilt");
+    if (askBtn) {
+      askBtn.addEventListener("click", function () {
+        askTilt().then(function (ok) {
+          if (ok) askBtn.remove();
+          else askBtn.textContent = "Tilt is off. Allow motion in Safari's settings to use it.";
+        });
+      });
+    }
   });
 
   /* ---- 4. Lo-fi and hi-fi, stacked in 3D --------------------------------- */

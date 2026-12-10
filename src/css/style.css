@@ -1128,3 +1128,13 @@ details.more[open] > summary { margin-bottom: 0.5rem; }
 .torch.is-on { opacity: 1; }
 .reduce-motion .torch { display: none; }
 @media (prefers-reduced-motion: reduce), (forced-colors: active), print { .torch { display: none; } }
+
+/* Constellation on touch screens: the preview is a link to the page */
+.constellation__tip.is-tap { pointer-events: auto; padding: 0; }
+.constellation__go { display: block; padding: 0.7rem 0.85rem; color: var(--text); text-decoration: none; border-radius: 0.5rem; }
+.constellation__open { display: block; margin-top: 0.4rem; color: var(--accent-strong); font-weight: 700; text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* 3D phones follow the visitor's phone when it tilts (touch screens) */
+.phone3d__phone.is-tilting { transition: transform 0.12s linear; }
+.float-phone.is-tilting { animation: none; transform: rotateY(var(--tilt-y, -12deg)) rotateX(var(--tilt-x, 5deg)); transition: transform 0.12s linear; }
+.phone3d__tilt { margin: 0 0 0.75rem; }
