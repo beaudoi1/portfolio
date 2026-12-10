@@ -1,7 +1,7 @@
 // STiX owner journey map (v1, founder only), as text.
 // Source of truth: the FigJam board "STiX x Toast — Restaurant Owner POS & Payments
 // Journey Map", section "v1 Founder only (Nov 20, 2026)". Rendered with blueprint.njk.
-export default {
+const journey = {
   lanes: ["Owner goal", "What I did", "Touchpoints", "Feeling", "Pain points", "What worked", "Opportunities", "Evidence"],
   stages: [
     { name: "1. Pick a POS (spring 2022)", cells: [
@@ -126,3 +126,16 @@ export default {
     ] },
   ],
 };
+
+// Feeling scores for the curve, read from the "Feeling" lane, e.g. "Confident (4/5)".
+const short = ["Pick a POS", "Set up", "Train staff", "Run service", "Bring guests back", "Close out",
+  "Get paid", "Payroll and taxes", "St. Patrick's Day outage", "Borrow money", "Look at SpotOn", "Close the business"];
+journey.curve = journey.stages.map((s, i) => {
+  const m = s.cells[3].match(/^(.*?)\s*\((\d)\/5\)/);
+  return { stage: short[i], feeling: m[1], score: Number(m[2]) };
+});
+
+const lowest = Math.min(...journey.curve.map((c) => c.score));
+journey.curve.forEach((c) => { c.low = c.score === lowest; });
+
+export default journey;

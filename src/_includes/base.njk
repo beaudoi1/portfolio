@@ -22,6 +22,16 @@
   <meta property="og:image:alt" content="Aaron Beaudoin's ATB logo on a starfield">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b0d14">
+  <meta name="color-scheme" content="dark">
+  <script>
+    // Before anything draws: remember the visitor's "Reduce motion" choice, and skip page-change animations when it's on.
+    (function () {
+      var root = document.documentElement;
+      try { if (localStorage.getItem("motion") === "reduce") root.classList.add("reduce-motion"); } catch (e) {}
+      addEventListener("pagereveal", function (e) { if (e.viewTransition && root.classList.contains("reduce-motion")) e.viewTransition.skipTransition(); });
+      addEventListener("pageswap", function (e) { if (e.viewTransition && root.classList.contains("reduce-motion")) e.viewTransition.skipTransition(); });
+    })();
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="/files/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/files/favicon-48.png">
   <link rel="apple-touch-icon" href="/files/apple-touch-icon.png">
@@ -29,6 +39,9 @@
 </head>
 <body class="{{ bodyClass }}">
   <a class="skip-link" href="#main">Skip to content</a>
+  {%- if progressBar %}
+  <div class="read-progress" aria-hidden="true"></div>
+  {%- endif %}
 
   <header class="site-header">
     <div class="wrap site-header__inner">
@@ -68,6 +81,7 @@
         <li><a href="{{ site.resume }}">Resume <span class="visually-hidden">(PDF)</span></a></li>
         {%- endif %}
         <li><a href="/accessibility/">Accessibility</a></li>
+        <li><button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden><span class="motion-toggle__box" aria-hidden="true"></span><span data-motion-label>Reduce motion</span></button></li>
       </ul>
       <p class="footer-meta">© {{ site.year }} {{ site.name }} · {{ site.location }}</p>
     </div>
@@ -88,6 +102,7 @@
     <p class="lightbox__hint">Pinch or Ctrl + scroll to zoom. Drag to move around.</p>
   </dialog>
   <script src="/js/lightbox.js" defer></script>
+  <script src="/js/motion.js" defer></script>
 
   <script>
     // Hamburger menu for phone-size screens.

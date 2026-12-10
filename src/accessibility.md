@@ -17,7 +17,8 @@ This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Le
 - Images have text descriptions. Charts and figures have written captions.
 - Text and controls meet WCAG contrast levels. Status labels use words, not just color.
 - Pages reflow at 200% zoom and on small screens, and follow your browser's text size.
-- Nothing plays on its own. Animation turns off when your device's "reduce motion" setting is on.
+- Videos never play on their own. The starfield behind the pages moves slowly, and some pictures animate as you scroll. All of it stops when your device's "reduce motion" setting is on, or when you use the "Reduce motion" switch at the bottom of every page.
+- Cards are slightly see-through, but text keeps its contrast even over the brightest star. They turn solid when your device's "reduce transparency" setting is on.
 - The site works with Windows high-contrast mode.
 
 ## How I tested it
@@ -27,7 +28,7 @@ This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Le
 - **Reflow and zoom:** no sideways scrolling at 320 pixels wide (the same as 400% zoom on a laptop) or at 200% zoom.
 - **Text spacing:** pages stay readable with extra line, letter, and word spacing applied.
 - **Contrast:** every text and background color pair checked against WCAG ratios. Text over the starfield photo was checked against the photo itself.
-- **High contrast and reduced motion:** checked with Windows forced-colors mode and the reduce-motion setting turned on.
+- **High contrast and reduced motion:** checked with Windows forced-colors mode, the reduce-motion setting, and the site's own "Reduce motion" switch.
 - **HTML:** checked with an HTML validator.
 - **Screen reader:** read through with NVDA on Windows: headings, links, buttons, and image descriptions.
 

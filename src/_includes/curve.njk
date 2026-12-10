@@ -1,0 +1,14 @@
+{#- Feeling curve: one row per journey stage, a dot for the 1-5 feeling score.
+    motion.js draws the line between the dots (and animates it). Without it, the dots still show.
+    Use: {% from "curve.njk" import curve %}{{ curve(stixJourney.curve, "Caption", "stix-curve") }} -#}
+{% macro curve(points, caption, id) %}
+<figure class="curve" id="{{ id }}">
+  <div class="curve__scale" aria-hidden="true"><span>Stage</span><span class="curve__ends"><span>1 · Low</span><span>5 · High</span></span></div>
+  <ol class="curve__list">
+    {%- for p in points %}
+    <li class="curve__row"><p class="curve__stage">{{ loop.index }}. {{ p.stage }}<span>{{ p.feeling }}, {{ p.score }} of 5{% if p.low %} (lowest){% endif %}</span></p><span class="curve__track" aria-hidden="true"><span class="curve__dot{% if p.low %} curve__dot--low{% endif %}" style="--x:{{ 8 + (p.score - 1) * 21 }}%;--n:{{ loop.index0 }}"></span></span></li>
+    {%- endfor %}
+  </ol>
+  <figcaption>{{ caption | safe }}</figcaption>
+</figure>
+{% endmacro %}

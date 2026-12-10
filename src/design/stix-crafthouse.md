@@ -1,5 +1,6 @@
 ---
 layout: page.njk
+progressBar: true
 title: STiX Crafthouse
 description: Branding and social media for STiX Crafthouse, the hockey bar Aaron Beaudoin owned and operated in Olde Town Arvada, Colorado.
 eyebrow: Brand & marketing work
@@ -64,6 +65,12 @@ I ran STiX on Toast for about two years, from picking a POS in spring 2022 to cl
   "Journey map of a restaurant owner's experience with POS and payments at STiX Crafthouse, from picking a POS in spring 2022 to closing in March 2024, in 12 stages. Rows for goals, actions, touchpoints, feelings, an emotion curve, pain points, what worked, opportunities and evidence. The low point is the St. Patrick's Day 2023 internet outage. The full text is in the section below the picture.",
   "<strong>The owner's journey, v1.</strong> 12 stages, from picking a POS to closing.",
   "light" %}
+
+### The feeling curve
+
+How I felt at each stage, scored 1 to 5. It's the same line as the one on the map.
+
+{% from "curve.njk" import curve %}{{ curve(stixJourney.curve, "<strong>My feeling at each stage,</strong> from the journey map. The lowest point is the St. Patrick's Day outage.", "stix-curve") }}
 
 {% from "blueprint.njk" import blueprint %}{{ blueprint(stixJourney, "Read the map as text", 3) }}
 

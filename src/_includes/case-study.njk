@@ -1,5 +1,6 @@
 ---
 layout: base.njk
+progressBar: true
 ---
 {% copyBanner copyProposed %}
 <div class="wrap">
@@ -10,7 +11,7 @@ layout: base.njk
   </header>
 
   {%- if hero %}
-  <figure class="cs-hero">{% zoomImage hero, heroAlt, "(min-width: 72rem) 68rem, 100vw", [800, 1200, 1600, 2400] %}
+  <figure class="cs-hero" style="view-transition-name: vt-{{ page.fileSlug }}">{% zoomImage hero, heroAlt, "(min-width: 72rem) 68rem, 100vw", [800, 1200, 1600, 2400] %}
     {%- if heroCaption %}<figcaption class="cs-hero__caption">{{ heroCaption | safe }}</figcaption>{% endif %}</figure>
   {%- endif %}
 
