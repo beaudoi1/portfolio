@@ -15,6 +15,8 @@ export default [
     image: "img/rinkside/hero-alpha.jpg",
     imageAlt: "",
     featured: true,
+    // Home page bento: the card shows this screen in a floating phone instead of the image.
+    phoneImage: "img/rinkside/app-home-mobile.png",
   },
   {
     title: "Rinkside for rinks: one system to run the whole rink",

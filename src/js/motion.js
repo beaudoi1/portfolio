@@ -100,6 +100,50 @@
   if (document.readyState === "complete") setTimeout(startSky, 200);
   else addEventListener("load", function () { setTimeout(startSky, 200); });
 
+  /* ---- Home: my path as a constellation ---------------------------------- */
+  var con = document.querySelector(".constellation");
+  if (con) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { con.classList.add("is-drawn"); }); });
+    var tip = con.querySelector(".constellation__tip");
+    Array.prototype.forEach.call(con.querySelectorAll(".star"), function (a) {
+      function show() {
+        tip.textContent = a.dataset.tip;
+        var r = a.getBoundingClientRect(), c = con.getBoundingClientRect();
+        tip.classList.add("is-on");
+        var w = tip.offsetWidth, h = tip.offsetHeight;
+        var left = Math.min(Math.max(r.left - c.left + r.width / 2 - w / 2, 0), c.width - w);
+        var top = r.top - c.top - h - 6;
+        if (top < 0) top = r.bottom - c.top + 6;
+        tip.style.left = left + "px"; tip.style.top = top + "px";
+      }
+      function hide() { tip.classList.remove("is-on"); }
+      a.addEventListener("mouseenter", show); a.addEventListener("focus", show);
+      a.addEventListener("mouseleave", hide); a.addEventListener("blur", hide);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") tip.classList.remove("is-on"); });
+  }
+
+  /* ---- A soft light follows the mouse across the sky -------------------- */
+  if (finePointer.matches) {
+    var torch = document.createElement("div");
+    torch.className = "torch";
+    torch.setAttribute("aria-hidden", "true");
+    document.body.prepend(torch);
+    var tq = false, tx = 0, ty = 0;
+    addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      tx = e.clientX; ty = e.clientY;
+      if (tq) return;
+      tq = true;
+      requestAnimationFrame(function () {
+        tq = false;
+        torch.classList.toggle("is-on", motionOK());
+        torch.style.setProperty("--tx", tx + "px"); torch.style.setProperty("--ty", ty + "px");
+      });
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { torch.classList.remove("is-on"); });
+  }
+
   /* ---- 2. Project cards tilt toward the mouse ---------------------------- */
   Array.prototype.forEach.call(document.querySelectorAll(".card"), function (card) {
     card.addEventListener("pointermove", function (e) {

@@ -28,6 +28,8 @@
     (function () {
       var root = document.documentElement;
       try { if (localStorage.getItem("motion") === "reduce") root.classList.add("reduce-motion"); } catch (e) {}
+      // One-time entrance animations (home page headline and constellation) only when motion is on.
+      if (!root.classList.contains("reduce-motion") && !matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("js-arrive");
       addEventListener("pagereveal", function (e) { if (e.viewTransition && root.classList.contains("reduce-motion")) e.viewTransition.skipTransition(); });
       addEventListener("pageswap", function (e) { if (e.viewTransition && root.classList.contains("reduce-motion")) e.viewTransition.skipTransition(); });
     })();

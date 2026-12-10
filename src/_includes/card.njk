@@ -4,7 +4,9 @@
     summaryProposed, statusLabel, status, platform, methods. -#}
 <article class="card{% if featured %} card--feature{% endif %}">
   <div class="card__media{% if c.imageContain %} card__media--contain{% endif %}{% if c.imageTop %} card__media--top{% endif %}{% if c.imageLight %} card__media--light{% endif %}"{% if c.url and c.url.startsWith("/design/") %} style="view-transition-name: vt-{{ c.url | replace('/design/', '') | replace('/', '') }}"{% endif %}>
-    {%- ifAsync c.image -%}
+    {%- if phoneCard and c.phoneImage -%}
+      <div class="card__phone"><div class="float-phone"><div class="float-phone__screen">{% image c.phoneImage, "", "13rem", [480, 800] %}</div></div></div>
+    {%- elif c.image -%}
       {#- Alt is usually "" here: the title link already names the card. -#}
       {% image c.image, c.imageAlt or "", "(min-width: 52rem) 40rem, 100vw", [480, 800, 1200] %}
     {%- elif c.imageText -%}

@@ -3,41 +3,62 @@ layout: base.njk
 title: Aaron Beaudoin
 description: Aaron Beaudoin is a UX designer in the Denver metro area, with a background in sales leadership, business ownership, and astrophysics.
 ---
+{#- My path, for the constellation. Years and wording match the About page timeline. -#}
+{%- set path = [
+  { x: 8, y: 85, size: "0.55rem", year: "2013", label: "Astrophysics", url: "/research/", tip: "Astrophysics research at the University of Illinois and the National Radio Astronomy Observatory." },
+  { x: 24, y: 63, size: "0.6rem", year: "2016", label: "Sales leader", url: "/about/", tip: "Led and coached sales teams of up to 25, and opened offices in Utah, Michigan, and Colorado." },
+  { x: 40, y: 73, size: "0.75rem", year: "2020", label: "STiX Crafthouse", url: "/design/stix-crafthouse/", tip: "Planned, opened, and ran a hockey bar in Arvada, and did all of its branding." },
+  { x: 52, y: 46, size: "0.6rem", year: "2024", label: "B2B program", url: "/about/", tip: "Designed and launched a regional B2B sales program for 150 reps across 20 stores." },
+  { x: 68, y: 54, size: "0.6rem", year: "2025", label: "Market award", url: "/about/", tip: "Won the market award for most B2B new activations, out of 150 reps." },
+  { x: 80, y: 27, size: "0.85rem", year: "2026", label: "Rinkside", url: "/design/rinkside-b2c/", tip: "Researched, designed, and built Rinkside, from rink booking tests to a working alpha." },
+  { x: 92, y: 12, size: "0.9rem", year: "Now", label: "Rinkside for rinks", url: "/design/rinkside-b2b/", tip: "Designing a platform to run the whole rink, while two hockey teams test the skater app.", now: true }
+] -%}
 <div class="wrap">
-  <header class="hero">
-    <p class="eyebrow">UX Designer · {{ site.location }}</p>
-    <h1>{{ site.name }}</h1>
-    <p class="hero__line">UX designer and builder. I take products from user research to a working app, backed by seven years of sitting across the table from customers.</p>
+  <header class="hero home-hero">
+    <div class="home-hero__intro">
+      <p class="now-badge"><span class="now-badge__dot" aria-hidden="true"></span><span>Now: two hockey teams are testing the <a href="/design/rinkside-b2c/">Rinkside alpha</a></span></p>
+      <p class="eyebrow">UX Designer · {{ site.location }}</p>
+      <h1><span class="arrive" style="--i:0">Aaron</span> <span class="arrive" style="--i:1">Beaudoin</span></h1>
+      <p class="hero__line"><span class="arrive arrive--block" style="--i:3">UX designer and builder. I take products from user research to a working app, backed by seven years of sitting across the table from customers.</span></p>
+      <ol class="how-steps" aria-label="How I work">
+        <li style="--i:0">Research</li><li style="--i:1">Design</li><li style="--i:2">Build</li>
+      </ol>
+    </div>
+
+    <nav class="constellation" aria-labelledby="path-heading">
+      <h2 id="path-heading" class="visually-hidden">My path</h2>
+      <div class="constellation__field">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="constellation__line" pathLength="1" d="
+        {%- for p in path %}{{ 'M' if loop.first else ' L' }}{{ p.x }},{{ p.y }}{% endfor %}"/></svg>
+      <ol class="constellation__stars">
+        {%- for p in path %}
+        <li><a class="star{% if p.now %} star--now{% endif %}" href="{{ p.url }}" style="--x:{{ p.x }}%;--y:{{ p.y }}%;--s:{{ p.size }}" data-tip="{{ p.tip }}"><span class="visually-hidden">{{ p.year }}: {{ p.label }}. {{ p.tip }}</span><span class="star__label" aria-hidden="true"><span>{{ p.year }}</span>{{ p.label }}</span></a></li>
+        {%- endfor %}
+      </ol>
+      <p class="constellation__tip" role="tooltip" aria-hidden="true"></p>
+      </div>
+      <p class="constellation__list" aria-hidden="true">{% for p in path %}<span><b>{{ p.year }}</b> {{ p.label }}</span>{% endfor %}</p>
+    </nav>
   </header>
 
-  <section class="section carousel" id="work" aria-roledescription="carousel" aria-labelledby="work-heading">
-    <div class="section__head carousel__head">
+  <ul class="stats home-proof" role="list" aria-label="By the numbers">
+    <li><span class="stats__value">5</span> <span class="stats__label">rinks interviewed for Rinkside for rinks</span></li>
+    <li><span class="stats__value">155</span> <span class="stats__label">lo-fi screens drawn</span></li>
+    <li><span class="stats__value">73</span> <span class="stats__label">rinks' sessions in the Rinkside alpha</span></li>
+    <li><span class="stats__value">7</span> <span class="stats__label">years across the table from customers</span></li>
+  </ul>
+
+  <section class="section" id="work" aria-labelledby="work-heading">
+    <div class="section__head">
       <h2 id="work-heading">Selected work</h2>
-      <div class="carousel__controls" hidden>
-        <button type="button" class="carousel__btn" data-carousel-prev aria-label="Previous project"><span aria-hidden="true">←</span></button>
-        <p class="carousel__count" aria-hidden="true"><span data-carousel-current>1</span> / {{ projects.length }}</p>
-        <button type="button" class="carousel__btn" data-carousel-next aria-label="Next project"><span aria-hidden="true">→</span></button>
-      </div>
-    </div>
-    <div class="carousel__track">
-      {%- asyncEach p in projects %}
-      <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ projects.length }}">
-        {% set c = p %}{% set featured = true %}{% set headingLevel = 3 %}{% include "card.njk" %}
-      </div>
-      {%- endeach %}
-    </div>
-    <div class="carousel__foot">
-      <div class="carousel__dots" hidden>
-        {%- for p in projects %}
-        <button type="button" class="carousel__dot" data-carousel-dot="{{ loop.index0 }}" aria-label="Show project {{ loop.index }}: {{ p.title }}"></button>
-        {%- endfor %}
-      </div>
       <a class="carousel__all" href="/design/">All work <span aria-hidden="true">→</span></a>
     </div>
-    <p class="visually-hidden" aria-live="polite" data-carousel-status></p>
+    <ul class="bento" role="list">
+      {%- asyncEach p in projects %}
+      <li>{% set c = p %}{% set featured = false %}{% set phoneCard = loop.first %}{% set headingLevel = 3 %}{% include "card.njk" %}</li>
+      {%- endeach %}
+    </ul>
   </section>
 
   {% include "testimonials.njk" %}
 </div>
-
-<script src="/js/carousel.js" defer></script>
